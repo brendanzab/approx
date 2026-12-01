@@ -1,5 +1,5 @@
-## 0.6.0
-Version `0.6.0` includes PRs which have been opened over the course of many years.
+## 0.7.0
+Version `0.7.0` includes PRs which have been opened over the course of many years.
 As such it accumulates a lot of changes at once.
 This version aims to be backwards-compatible, i.e. by explicitly utilizing the existing test-suite,
 and only extending previous tests.
