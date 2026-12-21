@@ -14,6 +14,16 @@ fn derive_rel_diff_eq() {
 }
 
 #[test]
+fn combined_struct_tolerances() {
+    #[derive(RelativeEq, PartialEq, Debug)]
+    #[approx(default_epsilon = 1e-6, default_max_relative = 1e-8)]
+    struct Sample(f64);
+
+    assert_eq!(<Sample as approx::AbsDiffEq>::default_epsilon(), 1e-6);
+    assert_eq!(<Sample as approx::RelativeEq>::default_max_relative(), 1e-8);
+}
+
+#[test]
 fn derive_rel_diff_eq_skip() {
     #[derive(RelativeEq, PartialEq, Debug)]
     struct MyStruct {
