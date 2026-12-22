@@ -5,6 +5,7 @@ This version aims to be backwards-compatible, i.e. by explicitly utilizing the e
 and only extending previous tests.
 However due to the large amount of changes, a new major release was chosen.
 
+- `RelativeEq` trait now requires `default_relative_epsilon` (bugfix for small values)
 - Implementations for more types
     - `Option<T>`
     - `Result<T>`
