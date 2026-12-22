@@ -263,21 +263,19 @@ macro_rules! impl_abs_diff_eq {
         }
     };
 
-    ($($idx:tt),+) => {
-        paste::paste! {
-            impl<$( [<T $idx>], )+> AbsDiffEq for ($( [<T $idx>], )+)
-            where
-                $( [<T $idx>]: AbsDiffEq, )+
-            {
-                type Epsilon = ($( [<T $idx>]::Epsilon, )+);
+    ($($T:ident: $idx:tt),+) => {
+        impl<$( $T, )+> AbsDiffEq for ($( $T, )+)
+        where
+            $( $T: AbsDiffEq, )+
+        {
+            type Epsilon = ($( $T::Epsilon, )+);
 
-                fn default_epsilon() -> Self::Epsilon {
-                    ($( [<T $idx>]::default_epsilon(), )+)
-                }
+            fn default_epsilon() -> Self::Epsilon {
+                ($( $T::default_epsilon(), )+)
+            }
 
-                fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-                    true $( && self.$idx.abs_diff_eq(&other.$idx, epsilon.$idx) )+
-                }
+            fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
+                true $( && self.$idx.abs_diff_eq(&other.$idx, epsilon.$idx) )+
             }
         }
     };
@@ -289,18 +287,18 @@ mod abs_diff_eq_tuple_impls {
     use super::*;
 
     impl_abs_diff_eq!();
-    impl_abs_diff_eq!(0);
-    impl_abs_diff_eq!(0, 1);
-    impl_abs_diff_eq!(0, 1, 2);
-    impl_abs_diff_eq!(0, 1, 2, 3);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5, 6);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5, 6, 7);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-    impl_abs_diff_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+    impl_abs_diff_eq!(T0: 0);
+    impl_abs_diff_eq!(T0: 0, T1: 1);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8, T9: 9);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8, T9: 9, T10: 10);
+    impl_abs_diff_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8, T9: 9, T10: 10, T11: 11);
 }
 
 impl AbsDiffEq for Duration {
