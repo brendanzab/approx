@@ -380,9 +380,9 @@ where
     fn ulps_eq(&self, other: &IndexMap<K, V2, S2>, epsilon: Self::Epsilon, max_ulps: u32) -> bool {
         self.len() == other.len()
             && self.iter().all(|(key, value)| {
-                other.get(key).map_or(false, |v| {
-                    V1::ulps_eq(value, v, epsilon.clone(), max_ulps.clone())
-                })
+                other
+                    .get(key)
+                    .is_some_and(|v| V1::ulps_eq(value, v, epsilon.clone(), max_ulps.clone()))
             })
     }
 }

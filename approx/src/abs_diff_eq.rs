@@ -443,7 +443,7 @@ where
             && self.iter().all(|(key, value)| {
                 other
                     .get(key)
-                    .map_or(false, |v| V1::abs_diff_eq(value, v, epsilon.clone()))
+                    .is_some_and(|v| V1::abs_diff_eq(value, v, epsilon.clone()))
             })
     }
 }

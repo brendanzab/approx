@@ -556,7 +556,7 @@ where
     ) -> bool {
         self.len() == other.len()
             && self.iter().all(|(key, value)| {
-                other.get(key).map_or(false, |v| {
+                other.get(key).is_some_and(|v| {
                     V1::relative_eq(value, v, epsilon.clone(), max_relative.clone())
                 })
             })
