@@ -194,6 +194,27 @@
 //! }
 //! ```
 //!
+//! Similarly, specifying an attribute that does not exist is rejected at
+//! compile time:
+//! ```compile_fail
+//! # use approx::*;
+//! # use approx_derive::*;
+//! #[derive(Clone, PartialEq, Debug, AbsDiffEq)]
+//! #[approx(appsilon_toipa = f32)]
+//! struct A {
+//!     a: f64,
+//!     #[approx(cast_field)]
+//!     b: f32,
+//! }
+//! #[derive(AbsDiffEq, Clone, PartialEq, Debug, PartialEq)]
+//! #[approx(wrong_argument_test = f64)]
+//! struct B {
+//!     x: f32,
+//!     #[approx(skip)]
+//!     y: usize,
+//! }
+//! ```
+//!
 //! We can use the `#[approx(cast_field)]` and `#[approx(cast_value)]`
 //! attributes to achieve this goal.
 //!
