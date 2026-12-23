@@ -244,24 +244,22 @@ macro_rules! impl_ulps_eq {
         }
     };
 
-    ($($idx:tt),+) => {
-        paste::paste! {
-            impl<$( [<T $idx>], )+> UlpsEq for ($( [<T $idx>], )+)
-            where
-                $( [<T $idx>]: UlpsEq, )+
-            {
-                fn default_max_ulps() -> u32 {
-                    0 $( .max([<T $idx>]::default_max_ulps()) )+
-                }
+    ($($T:ident: $idx:tt),+) => {
+        impl<$( $T, )+> UlpsEq for ($( $T, )+)
+        where
+            $( $T: UlpsEq, )+
+        {
+            fn default_max_ulps() -> u32 {
+                0 $( .max($T::default_max_ulps()) )+
+            }
 
-                fn ulps_eq(
-                    &self,
-                    other: &Self,
-                    epsilon: Self::Epsilon,
-                    max_ulps: u32
-                ) -> bool {
-                    true $( && self.$idx.ulps_eq(&other.$idx, epsilon.$idx, max_ulps) )+
-                }
+            fn ulps_eq(
+                &self,
+                other: &Self,
+                epsilon: Self::Epsilon,
+                max_ulps: u32
+            ) -> bool {
+                true $( && self.$idx.ulps_eq(&other.$idx, epsilon.$idx, max_ulps) )+
             }
         }
     };
@@ -273,18 +271,18 @@ mod ulps_eq_tuple_impls {
     use super::*;
 
     impl_ulps_eq!();
-    impl_ulps_eq!(0);
-    impl_ulps_eq!(0, 1);
-    impl_ulps_eq!(0, 1, 2);
-    impl_ulps_eq!(0, 1, 2, 3);
-    impl_ulps_eq!(0, 1, 2, 3, 4);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5, 6);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5, 6, 7);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-    impl_ulps_eq!(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
+    impl_ulps_eq!(T0: 0);
+    impl_ulps_eq!(T0: 0, T1: 1);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8, T9: 9);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8, T9: 9, T10: 10);
+    impl_ulps_eq!(T0: 0, T1: 1, T2: 2, T3: 3, T4: 4, T5: 5, T6: 6, T7: 7, T8: 8, T9: 9, T10: 10, T11: 11);
 }
 
 #[cfg(feature = "num_complex")]
