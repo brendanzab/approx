@@ -201,20 +201,25 @@ impl StructArgs {
         let mut default_epsilon_value = None;
         let mut default_max_relative_value = None;
         for attribute in attributes.iter() {
-            match attribute.parse_args() {
-                Ok(StructArgGeneric::Value(StructValueArg::None)) => (),
-                Ok(StructArgGeneric::KeyValue(StructKeyValueArg::EpsilonType(epsilon_ty))) => {
-                    epsilon_type = Some(epsilon_ty)
+            if !attribute.path().is_ident("approx") {
+                continue;
+            }
+            let args = attribute.parse_args_with(
+                syn::punctuated::Punctuated::<StructArgGeneric, syn::Token![,]>::parse_terminated,
+            )?;
+            for arg in args {
+                match arg {
+                    StructArgGeneric::Value(StructValueArg::None) => (),
+                    StructArgGeneric::KeyValue(StructKeyValueArg::EpsilonType(ty)) => {
+                        epsilon_type = Some(ty)
+                    }
+                    StructArgGeneric::KeyValue(StructKeyValueArg::DefaultEpsilon(value)) => {
+                        default_epsilon_value = Some(value)
+                    }
+                    StructArgGeneric::KeyValue(StructKeyValueArg::DefaultMaxRelative(value)) => {
+                        default_max_relative_value = Some(value)
+                    }
                 }
-                Ok(StructArgGeneric::KeyValue(StructKeyValueArg::DefaultEpsilon(default_eps))) => {
-                    default_epsilon_value = Some(default_eps)
-                }
-                Ok(StructArgGeneric::KeyValue(StructKeyValueArg::DefaultMaxRelative(
-                    default_max_rel,
-                ))) => {
-                    default_max_relative_value = Some(default_max_rel);
-                }
-                Err(_) => {}
             }
         }
         Ok(Self {
