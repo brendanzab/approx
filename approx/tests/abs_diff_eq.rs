@@ -21,6 +21,17 @@ extern crate approx;
 
 mod common;
 
+#[test]
+fn test_signed_integer_overflow() {
+    assert_abs_diff_eq!(-1i32, 1i32, epsilon = 2);
+    assert_abs_diff_eq!(i32::MIN, i32::MIN + 1, epsilon = 1);
+
+    // These differences do not fit in an `i32`.
+    assert_abs_diff_ne!(i32::MIN, i32::MAX, epsilon = 1);
+    assert_abs_diff_ne!(i32::MAX, i32::MIN, epsilon = i32::MAX);
+    assert_abs_diff_ne!(-1i32, i32::MAX, epsilon = i32::MAX);
+}
+
 mod test_f32 {
     use core::f32;
 

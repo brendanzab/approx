@@ -95,9 +95,11 @@ macro_rules! impl_signed_abs_diff_eq {
             }
 
             #[inline]
-            #[allow(unused_imports)]
             fn abs_diff_eq(&self, other: &$T, epsilon: $T) -> bool {
-                $T::abs(self - other) <= epsilon
+                // A difference that does not fit in `$T` is larger than any `epsilon`.
+                self.checked_sub(*other)
+                    .and_then($T::checked_abs)
+                    .map_or(false, |abs_diff| abs_diff <= epsilon)
             }
         }
     };
@@ -109,8 +111,28 @@ impl_signed_abs_diff_eq!(i32, 0);
 impl_signed_abs_diff_eq!(i64, 0);
 impl_signed_abs_diff_eq!(i128, 0);
 impl_signed_abs_diff_eq!(isize, 0);
-impl_signed_abs_diff_eq!(f32, f32::EPSILON);
-impl_signed_abs_diff_eq!(f64, f64::EPSILON);
+
+macro_rules! impl_float_abs_diff_eq {
+    ($T:ident, $default_epsilon:expr) => {
+        impl AbsDiffEq for $T {
+            type Epsilon = $T;
+
+            #[inline]
+            fn default_epsilon() -> $T {
+                $default_epsilon
+            }
+
+            #[inline]
+            #[allow(unused_imports)]
+            fn abs_diff_eq(&self, other: &$T, epsilon: $T) -> bool {
+                $T::abs(self - other) <= epsilon
+            }
+        }
+    };
+}
+
+impl_float_abs_diff_eq!(f32, f32::EPSILON);
+impl_float_abs_diff_eq!(f64, f64::EPSILON);
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // Derived implementations
