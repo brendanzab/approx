@@ -222,6 +222,16 @@ mod test_f64 {
     }
 
     #[test]
+    fn explicit_zero_epsilon_overrides_default() {
+        let one = 1.0_f64;
+        let next = f64::from_bits(one.to_bits() + 1);
+
+        assert_abs_diff_eq!(one, next);
+        assert_abs_diff_ne!(one, next, epsilon = 0.0);
+        assert_abs_diff_eq!(one, one, epsilon = 0.0);
+    }
+
+    #[test]
     #[should_panic]
     fn test_basic_panic_eq() {
         assert_abs_diff_eq!(1.0f64, 2.0f64);
